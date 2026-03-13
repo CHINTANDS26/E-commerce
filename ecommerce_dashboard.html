@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Commerce Dashboard | Chintan D S</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f1e;--sur:#111827;--sur2:#1a2235;--bdr:#1e2d45;--ac:#3b82f6;--g:#10b981;--a:#f59e0b;--r:#ef4444;--p:#8b5cf6;--t:#06b6d4;--tx:#f0f4ff;--tx2:#8899bb;--tx3:#4a6080;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--tx);font-family:'DM Sans',sans-serif;min-height:100vh;}
+.hdr{background:var(--sur);border-bottom:1px solid var(--bdr);padding:13px 26px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.hl{display:flex;align-items:center;gap:12px;}
+.logo{width:33px;height:33px;background:linear-gradient(135deg,var(--ac),var(--p));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.hdr h1{font-size:14px;font-weight:600;}.hdr p{font-size:11px;color:var(--tx2);}
+.tabs{display:flex;gap:3px;background:var(--sur2);border-radius:9px;padding:3px;}
+.tab{padding:6px 16px;border-radius:6px;font-size:12px;cursor:pointer;color:var(--tx2);transition:all 0.2s;border:none;background:none;font-family:'DM Sans',sans-serif;font-weight:500;}
+.tab.active{background:var(--ac);color:#fff;}.tab:hover:not(.active){color:var(--tx);background:var(--bdr);}
+.pg{display:none;padding:20px 26px;animation:fu 0.3s ease;}.pg.on{display:block;}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.kgrid{display:grid;gap:11px;margin-bottom:18px;}.k6{grid-template-columns:repeat(6,1fr);}.k4{grid-template-columns:repeat(4,1fr);}
+.kc{background:var(--sur);border:1px solid var(--bdr);border-radius:12px;padding:15px;position:relative;overflow:hidden;transition:transform 0.2s,border-color 0.2s;cursor:pointer;}
+.kc:hover{transform:translateY(-3px);border-color:var(--ac);box-shadow:0 8px 24px rgba(59,130,246,0.15);}
+.kc:hover .kc-hint{opacity:1;}
+.kc-hint{position:absolute;bottom:8px;right:10px;font-size:9px;color:var(--tx3);opacity:0;transition:opacity 0.2s;}
+.kc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:12px 12px 0 0;}
+.kc.b::before{background:var(--ac)}.kc.g::before{background:var(--g)}.kc.a::before{background:var(--a)}.kc.r::before{background:var(--r)}.kc.p::before{background:var(--p)}.kc.t::before{background:var(--t)}
+.klb{font-size:10px;color:var(--tx2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}
+.kv{font-size:21px;font-weight:700;letter-spacing:-.02em;}
+.kv.b{color:var(--ac)}.kv.g{color:var(--g)}.kv.a{color:var(--a)}.kv.r{color:var(--r)}.kv.p{color:var(--p)}.kv.t{color:var(--t)}
+.kch{font-size:11px;margin-top:3px;}.kch.up{color:var(--g)}.kch.dn{color:var(--r)}
+.row{display:grid;gap:12px;margin-bottom:12px;}.r21{grid-template-columns:2fr 1fr;}.r2{grid-template-columns:1fr 1fr;}.r1{grid-template-columns:1fr;}
+.card{background:var(--sur);border:1px solid var(--bdr);border-radius:12px;padding:17px;}
+.ct{font-size:13px;font-weight:600;margin-bottom:3px;}.cs{font-size:11px;color:var(--tx2);margin-bottom:14px;}
+.bc{display:flex;flex-direction:column;gap:8px;}.br{display:flex;align-items:center;gap:9px;}
+.bl{font-size:11px;color:var(--tx2);width:110px;flex-shrink:0;text-align:right;}
+.bt{flex:1;background:var(--sur2);border-radius:3px;height:24px;overflow:hidden;}
+.bf{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:600;color:#fff;transition:width 1.2s cubic-bezier(.4,0,.2,1);width:0;}
+.lw{position:relative;height:150px;}svg.ls{width:100%;height:100%;}
+.dw{display:flex;align-items:center;gap:16px;}
+.dr{position:relative;flex-shrink:0;}
+.dc{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;}
+.dc .big{font-size:18px;font-weight:700;color:var(--g);}.dc .sm{font-size:10px;color:var(--tx2);}
+.leg{display:flex;flex-direction:column;gap:8px;}.li{display:flex;align-items:center;gap:7px;font-size:12px;}
+.ld{width:8px;height:8px;border-radius:50%;flex-shrink:0;}.lv{font-weight:600;margin-left:auto;}
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--tx2);font-weight:500;padding:7px 9px;text-align:left;border-bottom:1px solid var(--bdr);}
+.tbl td{font-size:12px;padding:8px 9px;border-bottom:1px solid var(--bdr);}
+.tbl tr:last-child td{border-bottom:none;}.tbl tr:hover td{background:var(--sur2);}
+.rk{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;font-size:11px;font-weight:700;}
+.r1k{background:rgba(245,158,11,.2);color:var(--a)}.r2k{background:rgba(156,163,175,.2);color:#9ca3af}.r3k{background:rgba(180,120,60,.2);color:#cd7c3b}.rnk{background:var(--sur2);color:var(--tx2)}
+.pill{display:inline-block;padding:2px 7px;border-radius:20px;font-size:10px;font-weight:500;}
+.pb{background:rgba(59,130,246,.15);color:var(--ac)}.pg2{background:rgba(16,185,129,.15);color:var(--g)}.pa2{background:rgba(245,158,11,.15);color:var(--a)}.pp2{background:rgba(139,92,246,.15);color:var(--p)}.pt2{background:rgba(6,182,212,.15);color:var(--t)}
+.sp{display:flex;align-items:flex-end;gap:2px;height:26px;}.sb{border-radius:2px 2px 0 0;flex:1;background:var(--ac);opacity:.6;}
+.pl{display:flex;flex-direction:column;gap:10px;}.pr2{display:flex;flex-direction:column;gap:3px;}
+.pm{display:flex;justify-content:space-between;font-size:12px;}
+.ptk{background:var(--sur2);border-radius:3px;height:6px;overflow:hidden;}
+.pf{height:100%;border-radius:3px;transition:width 1.5s cubic-bezier(.4,0,.2,1);width:0;}
+.sl{display:flex;flex-direction:column;gap:7px;}.sr{display:flex;align-items:center;gap:9px;}
+.sn{font-size:11px;color:var(--tx2);width:95px;flex-shrink:0;}
+.stk{flex:1;background:var(--sur2);border-radius:3px;height:19px;overflow:hidden;}
+.sf{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:7px;font-size:11px;font-weight:600;color:#fff;transition:width 1.4s cubic-bezier(.4,0,.2,1);width:0;}
+.sc{font-size:11px;color:var(--tx3);width:34px;text-align:right;flex-shrink:0;}
+.ab{display:flex;flex-direction:column;gap:8px;}.ar{display:flex;align-items:center;gap:9px;}
+.al{font-size:11px;color:var(--tx2);width:48px;flex-shrink:0;}
+.atk{flex:1;background:var(--sur2);border-radius:3px;height:21px;overflow:hidden;}
+.af{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:7px;font-size:11px;font-weight:600;color:#fff;transition:width 1.3s cubic-bezier(.4,0,.2,1);width:0;}
+.footer{text-align:center;padding:16px;font-size:11px;color:var(--tx3);border-top:1px solid var(--bdr);margin-top:8px;}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.25s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--sur);border:1px solid var(--bdr);border-radius:16px;padding:26px;width:480px;max-width:92vw;max-height:80vh;overflow-y:auto;transform:translateY(20px);transition:transform 0.25s;}
+.modal-overlay.open .modal{transform:translateY(0);}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.modal-title{font-size:15px;font-weight:700;}
+.modal-close{background:var(--sur2);border:none;color:var(--tx2);width:28px;height:28px;border-radius:7px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;}
+.modal-close:hover{background:var(--bdr);color:var(--tx);}
+.modal-kpi{font-size:32px;font-weight:700;margin-bottom:4px;}
+.modal-sub{font-size:12px;color:var(--tx2);margin-bottom:20px;}
+.modal-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--bdr);font-size:13px;}
+.modal-row:last-child{border-bottom:none;}
+.modal-row-label{color:var(--tx2);}
+.modal-row-val{font-weight:600;}
+.modal-section{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx3);margin:16px 0 8px;}
+.modal-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.modal-bar-label{font-size:11px;color:var(--tx2);width:90px;flex-shrink:0;}
+.modal-bar-track{flex:1;background:var(--sur2);border-radius:3px;height:18px;overflow:hidden;}
+.modal-bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:7px;font-size:10px;font-weight:600;color:#fff;transition:width 1s ease;width:0;}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hl">
+    <div class="logo">🛒</div>
+    <div><h1>E-Commerce Sales Dashboard</h1><p>Chintan D S &nbsp;·&nbsp; FY 2024 &nbsp;·&nbsp; All Regions</p></div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="show('overview',this)">📊 Overview</button>
+    <button class="tab" onclick="show('products',this)">📦 Products</button>
+    <button class="tab" onclick="show('customers',this)">👥 Customers</button>
+    <button class="tab" onclick="show('operations',this)">⚙️ Operations</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Details</div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<div class="pg on" id="pg-overview">
+  <div class="kgrid k6">
+    <div class="kc b" onclick="openModal('revenue')"><div class="klb">Total Revenue</div><div class="kv b">₹12.4M</div><div class="kch up">↑ 18.3% vs last year</div><div class="kc-hint">click for details</div></div>
+    <div class="kc g" onclick="openModal('profit')"><div class="klb">Total Profit</div><div class="kv g">₹4.7M</div><div class="kch up">↑ 22.1% vs last year</div><div class="kc-hint">click for details</div></div>
+    <div class="kc a" onclick="openModal('margin')"><div class="klb">Profit Margin</div><div class="kv a">37.9%</div><div class="kch up">↑ 1.4pp improvement</div><div class="kc-hint">click for details</div></div>
+    <div class="kc p" onclick="openModal('orders')"><div class="klb">Total Orders</div><div class="kv p">4,283</div><div class="kch up">↑ 12.7% vs last year</div><div class="kc-hint">click for details</div></div>
+    <div class="kc t" onclick="openModal('aov')"><div class="klb">Avg Order Value</div><div class="kv t">₹2,895</div><div class="kch up">↑ 5.1% vs last year</div><div class="kc-hint">click for details</div></div>
+    <div class="kc r" onclick="openModal('returns')"><div class="klb">Return Rate</div><div class="kv r">8.4%</div><div class="kch dn">↓ 1.2pp improvement</div><div class="kc-hint">click for details</div></div>
+  </div>
+  <div class="row r21">
+    <div class="card">
+      <div class="ct">Monthly Revenue Trend</div><div class="cs">Total revenue by month — FY 2024</div>
+      <div class="lw"><svg class="ls" viewBox="0 0 600 148" preserveAspectRatio="none">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.3"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs>
+        <line x1="0" y1="36" x2="600" y2="36" stroke="#1e2d45" stroke-width="1"/>
+        <line x1="0" y1="72" x2="600" y2="72" stroke="#1e2d45" stroke-width="1"/>
+        <line x1="0" y1="108" x2="600" y2="108" stroke="#1e2d45" stroke-width="1"/>
+        <path d="M25,115 L75,102 L125,92 L175,84 L225,72 L275,78 L325,61 L375,54 L425,46 L475,38 L525,44 L575,34 L575,148 L25,148 Z" fill="url(#g1)"/>
+        <polyline points="25,115 75,102 125,92 175,84 225,72 275,78 325,61 375,54 425,46 475,38 525,44 575,34" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="25" cy="115" r="4" fill="#3b82f6"/><circle cx="75" cy="102" r="4" fill="#3b82f6"/><circle cx="125" cy="92" r="4" fill="#3b82f6"/><circle cx="175" cy="84" r="4" fill="#3b82f6"/><circle cx="225" cy="72" r="4" fill="#3b82f6"/><circle cx="275" cy="78" r="4" fill="#3b82f6"/><circle cx="325" cy="61" r="4" fill="#3b82f6"/><circle cx="375" cy="54" r="4" fill="#3b82f6"/><circle cx="425" cy="46" r="4" fill="#3b82f6"/><circle cx="475" cy="38" r="4" fill="#3b82f6"/><circle cx="525" cy="44" r="4" fill="#3b82f6"/><circle cx="575" cy="34" r="4" fill="#3b82f6"/>
+        <text x="25" y="145" fill="#4a6080" font-size="9" text-anchor="middle">Jan</text><text x="75" y="145" fill="#4a6080" font-size="9" text-anchor="middle">Feb</text><text x="125" y="145" fill="#4a6080" font-size="9" text-anchor="middle">Mar</text><text x="175" y="145" fill="#4a6080" font-size="9" text-anchor="middle">Apr</text><text x="225" y="145" fill="#4a6080" font-size="9" text-anchor="middle">May</text><text x="275" y="145" fill="#4a6080" font-size="9" text-anchor="middle">Jun</text><text x="325" y="145" fill="#4a6080" font-size="9" text-anchor="middle">Jul</text><text x="375" y="145" fill="#4a6080" font-size="9" text-anchor="middle">Aug</text><text x="425" y="145" fill="#4a6080" font-size="9" text-anchor="middle">Sep</text><text x="475" y="145" fill="#4a6080" font-size="9" text-anchor="middle">Oct</text><text x="525" y="145" fill="#4a6080" font-size="9" text-anchor="middle">Nov</text><text x="575" y="145" fill="#4a6080" font-size="9" text-anchor="middle">Dec</text>
+      </svg></div>
+    </div>
+    <div class="card">
+      <div class="ct">Order Status</div><div class="cs">Distribution of outcomes</div>
+      <div class="dw" style="margin-top:8px;">
+        <div class="dr">
+          <svg width="105" height="105" viewBox="0 0 105 105">
+            <circle cx="52" cy="52" r="36" fill="none" stroke="#1a2235" stroke-width="17"/>
+            <circle cx="52" cy="52" r="36" fill="none" stroke="#10b981" stroke-width="17" stroke-dasharray="193 33" stroke-dashoffset="50"/>
+            <circle cx="52" cy="52" r="36" fill="none" stroke="#ef4444" stroke-width="17" stroke-dasharray="33 193" stroke-dashoffset="-143"/>
+            <circle cx="52" cy="52" r="36" fill="none" stroke="#f59e0b" stroke-width="17" stroke-dasharray="14 212" stroke-dashoffset="-176"/>
+          </svg>
+          <div class="dc"><div class="big">85%</div><div class="sm">Delivered</div></div>
+        </div>
+        <div class="leg">
+          <div class="li"><div class="ld" style="background:#10b981"></div><span style="color:var(--tx2)">Delivered</span><span class="lv">85.2%</span></div>
+          <div class="li"><div class="ld" style="background:#ef4444"></div><span style="color:var(--tx2)">Returned</span><span class="lv">8.4%</span></div>
+          <div class="li"><div class="ld" style="background:#f59e0b"></div><span style="color:var(--tx2)">Cancelled</span><span class="lv">6.4%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row r2">
+    <div class="card">
+      <div class="ct">Revenue by Category</div><div class="cs">Sales per product category</div>
+      <div class="bc">
+        <div class="br"><div class="bl">Electronics</div><div class="bt"><div class="bf" style="background:linear-gradient(90deg,#3b82f6,#60a5fa)" data-w="88%">₹4.8M</div></div></div>
+        <div class="br"><div class="bl">Apparel</div><div class="bt"><div class="bf" style="background:linear-gradient(90deg,#8b5cf6,#a78bfa)" data-w="62%">₹2.9M</div></div></div>
+        <div class="br"><div class="bl">Home & Kitchen</div><div class="bt"><div class="bf" style="background:linear-gradient(90deg,#10b981,#34d399)" data-w="48%">₹1.9M</div></div></div>
+        <div class="br"><div class="bl">Sports</div><div class="bt"><div class="bf" style="background:linear-gradient(90deg,#f59e0b,#fbbf24)" data-w="36%">₹1.4M</div></div></div>
+        <div class="br"><div class="bl">Beauty</div><div class="bt"><div class="bf" style="background:linear-gradient(90deg,#ec4899,#f472b6)" data-w="22%">₹0.8M</div></div></div>
+        <div class="br"><div class="bl">Grocery</div><div class="bt"><div class="bf" style="background:linear-gradient(90deg,#06b6d4,#22d3ee)" data-w="14%">₹0.4M</div></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct">Sales by State</div><div class="cs">Top performing regions</div>
+      <div class="sl">
+        <div class="sr"><div class="sn">Maharashtra</div><div class="stk"><div class="sf" style="background:linear-gradient(90deg,#3b82f6,#60a5fa)" data-w="90%">₹2.8M</div></div><div class="sc">892</div></div>
+        <div class="sr"><div class="sn">Karnataka</div><div class="stk"><div class="sf" style="background:linear-gradient(90deg,#8b5cf6,#a78bfa)" data-w="74%">₹2.1M</div></div><div class="sc">724</div></div>
+        <div class="sr"><div class="sn">Delhi</div><div class="stk"><div class="sf" style="background:linear-gradient(90deg,#10b981,#34d399)" data-w="60%">₹1.7M</div></div><div class="sc">610</div></div>
+        <div class="sr"><div class="sn">Tamil Nadu</div><div class="stk"><div class="sf" style="background:linear-gradient(90deg,#f59e0b,#fbbf24)" data-w="46%">₹1.2M</div></div><div class="sc">478</div></div>
+        <div class="sr"><div class="sn">Telangana</div><div class="stk"><div class="sf" style="background:linear-gradient(90deg,#06b6d4,#22d3ee)" data-w="36%">₹0.9M</div></div><div class="sc">371</div></div>
+        <div class="sr"><div class="sn">Gujarat</div><div class="stk"><div class="sf" style="background:linear-gradient(90deg,#ec4899,#f472b6)" data-w="28%">₹0.7M</div></div><div class="sc">290</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="pg" id="pg-products">
+  <div class="kgrid k4">
+    <div class="kc b" onclick="openModal('total_products')"><div class="klb">Total Products</div><div class="kv b">23</div><div class="kch up">Across 7 categories</div><div class="kc-hint">click for details</div></div>
+    <div class="kc g" onclick="openModal('best_seller')"><div class="klb">Best Seller</div><div class="kv g" style="font-size:14px;">Laptop 15"</div><div class="kch up">312 units sold</div><div class="kc-hint">click for details</div></div>
+    <div class="kc a" onclick="openModal('avg_rating')"><div class="klb">Avg Rating</div><div class="kv a">4.4 ⭐</div><div class="kch up">↑ 0.2 vs last year</div><div class="kc-hint">click for details</div></div>
+    <div class="kc p" onclick="openModal('out_of_stock')"><div class="klb">Out of Stock</div><div class="kv p">2</div><div class="kch dn">Need restocking</div><div class="kc-hint">click for details</div></div>
+  </div>
+  <div class="row r2">
+    <div class="card">
+      <div class="ct">Top Products by Revenue</div><div class="cs">Best performing products</div>
+      <div class="bc">
+        <div class="br"><div class="bl">Laptop 15"</div><div class="bt"><div class="bf" style="background:linear-gradient(90deg,#3b82f6,#60a5fa)" data-w="100%">₹17.1M</div></div></div>
+        <div class="br"><div class="bl">Smartphone X</div><div class="bt"><div class="bf" style="background:linear-gradient(90deg,#3b82f6,#60a5fa)" data-w="71%">₹12.2M</div></div></div>
+        <div class="br"><div class="bl">Smart Watch</div><div class="bt"><div class="bf" style="background:linear-gradient(90deg,#3b82f6,#60a5fa)" data-w="54%">₹3.6M</div></div></div>
+        <div class="br"><div class="bl">Running Shoes</div><div class="bt"><div class="bf" style="background:linear-gradient(90deg,#8b5cf6,#a78bfa)" data-w="47%">₹3.2M</div></div></div>
+        <div class="br"><div class="bl">Air Fryer 4L</div><div class="bt"><div class="bf" style="background:linear-gradient(90deg,#10b981,#34d399)" data-w="37%">₹2.5M</div></div></div>
+        <div class="br"><div class="bl">Earbuds</div><div class="bt"><div class="bf" style="background:linear-gradient(90deg,#3b82f6,#60a5fa)" data-w="28%">₹2.1M</div></div></div>
+        <div class="br"><div class="bl">Dumbbells</div><div class="bt"><div class="bf" style="background:linear-gradient(90deg,#f59e0b,#fbbf24)" data-w="21%">₹1.6M</div></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct">Profit Margin by Category</div><div class="cs">Profitability comparison</div>
+      <div class="bc">
+        <div class="br"><div class="bl">Electronics</div><div class="bt"><div class="bf" style="background:linear-gradient(90deg,#10b981,#34d399)" data-w="82%">42.3%</div></div></div>
+        <div class="br"><div class="bl">Sports</div><div class="bt"><div class="bf" style="background:linear-gradient(90deg,#10b981,#34d399)" data-w="74%">38.1%</div></div></div>
+        <div class="br"><div class="bl">Apparel</div><div class="bt"><div class="bf" style="background:linear-gradient(90deg,#10b981,#34d399)" data-w="68%">35.2%</div></div></div>
+        <div class="br"><div class="bl">Home & Kitchen</div><div class="bt"><div class="bf" style="background:linear-gradient(90deg,#10b981,#34d399)" data-w="60%">31.0%</div></div></div>
+        <div class="br"><div class="bl">Beauty</div><div class="bt"><div class="bf" style="background:linear-gradient(90deg,#f59e0b,#fbbf24)" data-w="52%">28.4%</div></div></div>
+        <div class="br"><div class="bl">Grocery</div><div class="bt"><div class="bf" style="background:linear-gradient(90deg,#ef4444,#f87171)" data-w="32%">18.5%</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="row r1">
+    <div class="card">
+      <div class="ct">Product Performance Table</div><div class="cs">All key metrics per product</div>
+      <table class="tbl">
+        <thead><tr><th>#</th><th>Product</th><th>Category</th><th>Price</th><th>Units Sold</th><th>Revenue</th><th>Rating</th><th>Trend</th></tr></thead>
+        <tbody>
+          <tr><td><span class="rk r1k">1</span></td><td style="font-weight:500">Laptop 15 inch</td><td><span class="pill pb">Electronics</span></td><td>₹54,999</td><td>312</td><td style="color:var(--g);font-weight:600">₹17.1M</td><td>⭐ 4.7</td><td><div class="sp"><div class="sb" style="height:40%"></div><div class="sb" style="height:60%"></div><div class="sb" style="height:80%"></div><div class="sb" style="height:100%"></div><div class="sb" style="height:95%"></div></div></td></tr>
+          <tr><td><span class="rk r2k">2</span></td><td style="font-weight:500">Smartphone Pro X</td><td><span class="pill pb">Electronics</span></td><td>₹24,999</td><td>487</td><td style="color:var(--g);font-weight:600">₹12.2M</td><td>⭐ 4.5</td><td><div class="sp"><div class="sb" style="height:55%"></div><div class="sb" style="height:70%"></div><div class="sb" style="height:65%"></div><div class="sb" style="height:90%"></div><div class="sb" style="height:85%"></div></div></td></tr>
+          <tr><td><span class="rk r3k">3</span></td><td style="font-weight:500">Running Shoes</td><td><span class="pill pp2">Apparel</span></td><td>₹4,999</td><td>642</td><td style="color:var(--g);font-weight:600">₹3.2M</td><td>⭐ 4.6</td><td><div class="sp"><div class="sb" style="height:45%"></div><div class="sb" style="height:65%"></div><div class="sb" style="height:75%"></div><div class="sb" style="height:70%"></div><div class="sb" style="height:100%"></div></div></td></tr>
+          <tr><td><span class="rk rnk">4</span></td><td style="font-weight:500">Smart Watch</td><td><span class="pill pb">Electronics</span></td><td>₹6,999</td><td>521</td><td style="color:var(--g);font-weight:600">₹3.6M</td><td>⭐ 4.2</td><td><div class="sp"><div class="sb" style="height:50%"></div><div class="sb" style="height:60%"></div><div class="sb" style="height:85%"></div><div class="sb" style="height:75%"></div><div class="sb" style="height:90%"></div></div></td></tr>
+          <tr><td><span class="rk rnk">5</span></td><td style="font-weight:500">Air Fryer 4L</td><td><span class="pill pt2">Home & Kitchen</span></td><td>₹6,499</td><td>389</td><td style="color:var(--g);font-weight:600">₹2.5M</td><td>⭐ 4.5</td><td><div class="sp"><div class="sb" style="height:35%"></div><div class="sb" style="height:50%"></div><div class="sb" style="height:65%"></div><div class="sb" style="height:90%"></div><div class="sb" style="height:100%"></div></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- CUSTOMERS -->
+<div class="pg" id="pg-customers">
+  <div class="kgrid k4">
+    <div class="kc b" onclick="openModal('total_customers')"><div class="klb">Total Customers</div><div class="kv b">1,248</div><div class="kch up">↑ 24.3% new signups</div><div class="kc-hint">click for details</div></div>
+    <div class="kc g" onclick="openModal('repeat')"><div class="klb">Repeat Customers</div><div class="kv g">68.4%</div><div class="kch up">↑ 5.2pp retention</div><div class="kc-hint">click for details</div></div>
+    <div class="kc a" onclick="openModal('ltv')"><div class="klb">Avg LTV</div><div class="kv a">₹9,932</div><div class="kch up">↑ 11.8% growth</div><div class="kc-hint">click for details</div></div>
+    <div class="kc p" onclick="openModal('segment')"><div class="klb">Top Segment</div><div class="kv p" style="font-size:15px;">Gold Tier</div><div class="kch up">42% of revenue</div><div class="kc-hint">click for details</div></div>
+  </div>
+  <div class="row r2">
+    <div class="card">
+      <div class="ct">Customer Segmentation</div><div class="cs">Revenue by loyalty tier</div>
+      <div class="dw" style="margin-top:8px;gap:24px;">
+        <div class="dr">
+          <svg width="125" height="125" viewBox="0 0 125 125">
+            <circle cx="62" cy="62" r="44" fill="none" stroke="#1a2235" stroke-width="19"/>
+            <circle cx="62" cy="62" r="44" fill="none" stroke="#f59e0b" stroke-width="19" stroke-dasharray="117 159" stroke-dashoffset="62"/>
+            <circle cx="62" cy="62" r="44" fill="none" stroke="#3b82f6" stroke-width="19" stroke-dasharray="76 200" stroke-dashoffset="-55"/>
+            <circle cx="62" cy="62" r="44" fill="none" stroke="#10b981" stroke-width="19" stroke-dasharray="45 231" stroke-dashoffset="-131"/>
+            <circle cx="62" cy="62" r="44" fill="none" stroke="#8b5cf6" stroke-width="19" stroke-dasharray="38 238" stroke-dashoffset="-176"/>
+          </svg>
+          <div class="dc"><div class="big" style="font-size:14px;color:var(--a)">1,248</div><div class="sm">Customers</div></div>
+        </div>
+        <div class="leg">
+          <div class="li"><div class="ld" style="background:#f59e0b"></div><span style="color:var(--tx2)">Gold</span><span class="lv" style="color:#f59e0b">42%</span></div>
+          <div class="li"><div class="ld" style="background:#3b82f6"></div><span style="color:var(--tx2)">Silver</span><span class="lv" style="color:#3b82f6">28%</span></div>
+          <div class="li"><div class="ld" style="background:#10b981"></div><span style="color:var(--tx2)">Bronze</span><span class="lv" style="color:#10b981">16%</span></div>
+          <div class="li"><div class="ld" style="background:#8b5cf6"></div><span style="color:var(--tx2)">Platinum</span><span class="lv" style="color:#8b5cf6">14%</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct">Age Group Analysis</div><div class="cs">Revenue by age group</div>
+      <div class="ab" style="margin-top:6px;">
+        <div class="ar"><div class="al">18–25</div><div class="atk"><div class="af" style="background:linear-gradient(90deg,#06b6d4,#22d3ee)" data-w="48%">₹1.8M</div></div></div>
+        <div class="ar"><div class="al">26–35</div><div class="atk"><div class="af" style="background:linear-gradient(90deg,#3b82f6,#60a5fa)" data-w="100%">₹4.9M</div></div></div>
+        <div class="ar"><div class="al">36–45</div><div class="atk"><div class="af" style="background:linear-gradient(90deg,#8b5cf6,#a78bfa)" data-w="72%">₹3.1M</div></div></div>
+        <div class="ar"><div class="al">45+</div><div class="atk"><div class="af" style="background:linear-gradient(90deg,#f59e0b,#fbbf24)" data-w="42%">₹1.5M</div></div></div>
+      </div>
+      <div style="margin-top:18px;">
+        <div class="ct">Gender Revenue Split</div>
+        <div style="display:flex;gap:10px;margin-top:11px;">
+          <div style="flex:1;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);border-radius:9px;padding:14px;text-align:center;">
+            <div style="font-size:24px;font-weight:700;color:#3b82f6;">54%</div>
+            <div style="font-size:11px;color:var(--tx2);margin-top:3px;">👨 Male · ₹6.7M</div>
+          </div>
+          <div style="flex:1;background:rgba(236,72,153,.1);border:1px solid rgba(236,72,153,.3);border-radius:9px;padding:14px;text-align:center;">
+            <div style="font-size:24px;font-weight:700;color:#ec4899;">46%</div>
+            <div style="font-size:11px;color:var(--tx2);margin-top:3px;">👩 Female · ₹5.7M</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row r1">
+    <div class="card">
+      <div class="ct">Top Customers by Lifetime Value</div><div class="cs">Highest revenue generating customers</div>
+      <table class="tbl">
+        <thead><tr><th>#</th><th>Customer</th><th>City</th><th>Segment</th><th>Orders</th><th>Lifetime Value</th><th>Avg Order</th></tr></thead>
+        <tbody>
+          <tr><td><span class="rk r1k">1</span></td><td style="font-weight:500">Priya Verma</td><td>Delhi</td><td><span class="pill pp2">Platinum</span></td><td>8</td><td style="color:var(--g);font-weight:600">₹1,24,500</td><td>₹15,563</td></tr>
+          <tr><td><span class="rk r2k">2</span></td><td style="font-weight:500">Arjun Nair</td><td>Pune</td><td><span class="pill pp2">Platinum</span></td><td>7</td><td style="color:var(--g);font-weight:600">₹1,08,200</td><td>₹15,457</td></tr>
+          <tr><td><span class="rk r3k">3</span></td><td style="font-weight:500">Pooja Bhatia</td><td>Ahmedabad</td><td><span class="pill pp2">Platinum</span></td><td>9</td><td style="color:var(--g);font-weight:600">₹98,750</td><td>₹10,972</td></tr>
+          <tr><td><span class="rk rnk">4</span></td><td style="font-weight:500">Meera Iyer</td><td>Bangalore</td><td><span class="pill pa2">Gold</span></td><td>6</td><td style="color:var(--g);font-weight:600">₹74,300</td><td>₹12,383</td></tr>
+          <tr><td><span class="rk rnk">5</span></td><td style="font-weight:500">Sneha Patel</td><td>Ahmedabad</td><td><span class="pill pa2">Gold</span></td><td>5</td><td style="color:var(--g);font-weight:600">₹62,800</td><td>₹12,560</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- OPERATIONS -->
+<div class="pg" id="pg-operations">
+  <div class="kgrid k4">
+    <div class="kc g" onclick="openModal('delivery')"><div class="klb">Delivery Rate</div><div class="kv g">85.2%</div><div class="kch up">↑ 2.1pp improvement</div><div class="kc-hint">click for details</div></div>
+    <div class="kc r" onclick="openModal('returns')"><div class="klb">Return Rate</div><div class="kv r">8.4%</div><div class="kch dn">↓ 1.2pp improvement</div><div class="kc-hint">click for details</div></div>
+    <div class="kc a" onclick="openModal('cancel')"><div class="klb">Cancellation Rate</div><div class="kv a">6.4%</div><div class="kch dn">↓ 0.8pp improvement</div><div class="kc-hint">click for details</div></div>
+    <div class="kc t" onclick="openModal('delivery_days')"><div class="klb">Avg Delivery Days</div><div class="kv t">3.2</div><div class="kch up">↓ 0.4 days faster</div><div class="kc-hint">click for details</div></div>
+  </div>
+  <div class="row r2">
+    <div class="card">
+      <div class="ct">Payment Method Breakdown</div><div class="cs">Orders by payment type</div>
+      <div class="pl" style="margin-top:6px;">
+        <div class="pr2"><div class="pm"><span style="color:var(--tx2)">UPI</span><span style="color:var(--ac);font-weight:600">42% — 1,799 orders</span></div><div class="ptk"><div class="pf" style="background:var(--ac)" data-w="42%"></div></div></div>
+        <div class="pr2"><div class="pm"><span style="color:var(--tx2)">Card</span><span style="color:var(--p);font-weight:600">35% — 1,499 orders</span></div><div class="ptk"><div class="pf" style="background:var(--p)" data-w="35%"></div></div></div>
+        <div class="pr2"><div class="pm"><span style="color:var(--tx2)">Cash on Delivery</span><span style="color:var(--g);font-weight:600">15% — 642 orders</span></div><div class="ptk"><div class="pf" style="background:var(--g)" data-w="15%"></div></div></div>
+        <div class="pr2"><div class="pm"><span style="color:var(--tx2)">EMI</span><span style="color:var(--a);font-weight:600">8% — 343 orders</span></div><div class="ptk"><div class="pf" style="background:var(--a)" data-w="8%"></div></div></div>
+      </div>
+      <div style="margin-top:20px;">
+        <div class="ct">Monthly Delivery vs Returns</div>
+        <div style="display:flex;gap:6px;align-items:flex-end;height:75px;margin-top:12px;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;"><div style="width:100%;background:#10b981;border-radius:2px 2px 0 0;height:50px;opacity:.85"></div><div style="width:100%;background:#ef4444;border-radius:2px 2px 0 0;height:8px;opacity:.8"></div><span style="font-size:9px;color:var(--tx3)">J</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;"><div style="width:100%;background:#10b981;border-radius:2px 2px 0 0;height:54px;opacity:.85"></div><div style="width:100%;background:#ef4444;border-radius:2px 2px 0 0;height:7px;opacity:.8"></div><span style="font-size:9px;color:var(--tx3)">F</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;"><div style="width:100%;background:#10b981;border-radius:2px 2px 0 0;height:58px;opacity:.85"></div><div style="width:100%;background:#ef4444;border-radius:2px 2px 0 0;height:8px;opacity:.8"></div><span style="font-size:9px;color:var(--tx3)">M</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;"><div style="width:100%;background:#10b981;border-radius:2px 2px 0 0;height:57px;opacity:.85"></div><div style="width:100%;background:#ef4444;border-radius:2px 2px 0 0;height:7px;opacity:.8"></div><span style="font-size:9px;color:var(--tx3)">A</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;"><div style="width:100%;background:#10b981;border-radius:2px 2px 0 0;height:61px;opacity:.85"></div><div style="width:100%;background:#ef4444;border-radius:2px 2px 0 0;height:6px;opacity:.8"></div><span style="font-size:9px;color:var(--tx3)">M</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;"><div style="width:100%;background:#10b981;border-radius:2px 2px 0 0;height:64px;opacity:.85"></div><div style="width:100%;background:#ef4444;border-radius:2px 2px 0 0;height:6px;opacity:.8"></div><span style="font-size:9px;color:var(--tx3)">J</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;"><div style="width:100%;background:#10b981;border-radius:2px 2px 0 0;height:66px;opacity:.85"></div><div style="width:100%;background:#ef4444;border-radius:2px 2px 0 0;height:6px;opacity:.8"></div><span style="font-size:9px;color:var(--tx3)">J</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;"><div style="width:100%;background:#10b981;border-radius:2px 2px 0 0;height:65px;opacity:.85"></div><div style="width:100%;background:#ef4444;border-radius:2px 2px 0 0;height:6px;opacity:.8"></div><span style="font-size:9px;color:var(--tx3)">A</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;"><div style="width:100%;background:#10b981;border-radius:2px 2px 0 0;height:68px;opacity:.85"></div><div style="width:100%;background:#ef4444;border-radius:2px 2px 0 0;height:5px;opacity:.8"></div><span style="font-size:9px;color:var(--tx3)">S</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;"><div style="width:100%;background:#10b981;border-radius:2px 2px 0 0;height:72px;opacity:.85"></div><div style="width:100%;background:#ef4444;border-radius:2px 2px 0 0;height:5px;opacity:.8"></div><span style="font-size:9px;color:var(--tx3)">O</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;"><div style="width:100%;background:#10b981;border-radius:2px 2px 0 0;height:70px;opacity:.85"></div><div style="width:100%;background:#ef4444;border-radius:2px 2px 0 0;height:5px;opacity:.8"></div><span style="font-size:9px;color:var(--tx3)">N</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;"><div style="width:100%;background:#10b981;border-radius:2px 2px 0 0;height:74px;opacity:.85"></div><div style="width:100%;background:#ef4444;border-radius:2px 2px 0 0;height:4px;opacity:.8"></div><span style="font-size:9px;color:var(--tx3)">D</span></div>
+        </div>
+        <div style="display:flex;gap:14px;margin-top:7px;">
+          <div style="display:flex;align-items:center;gap:4px;font-size:11px;"><div style="width:9px;height:9px;background:#10b981;border-radius:2px"></div><span style="color:var(--tx2)">Delivered</span></div>
+          <div style="display:flex;align-items:center;gap:4px;font-size:11px;"><div style="width:9px;height:9px;background:#ef4444;border-radius:2px"></div><span style="color:var(--tx2)">Returned</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct">Week-over-Week Revenue</div><div class="cs">Growth trend analysis</div>
+      <table class="tbl" style="margin-top:4px;">
+        <thead><tr><th>Week</th><th>Revenue</th><th>Orders</th><th>WoW Growth</th></tr></thead>
+        <tbody>
+          <tr><td>W01</td><td>₹2,14,500</td><td>74</td><td><span style="color:var(--tx2)">—</span></td></tr>
+          <tr><td>W02</td><td>₹2,38,200</td><td>82</td><td><span style="color:var(--g)">↑ 11.1%</span></td></tr>
+          <tr><td>W03</td><td>₹2,52,800</td><td>88</td><td><span style="color:var(--g)">↑ 6.1%</span></td></tr>
+          <tr><td>W04</td><td>₹2,91,400</td><td>101</td><td><span style="color:var(--g)">↑ 15.3%</span></td></tr>
+          <tr><td>W05</td><td>₹2,78,600</td><td>97</td><td><span style="color:var(--r)">↓ 4.4%</span></td></tr>
+          <tr><td>W06</td><td>₹3,12,100</td><td>108</td><td><span style="color:var(--g)">↑ 12.0%</span></td></tr>
+          <tr><td>W07</td><td>₹3,34,500</td><td>116</td><td><span style="color:var(--g)">↑ 7.2%</span></td></tr>
+          <tr><td>W08</td><td>₹3,58,900</td><td>124</td><td><span style="color:var(--g)">↑ 7.3%</span></td></tr>
+          <tr><td>W09</td><td>₹3,82,100</td><td>132</td><td><span style="color:var(--g)">↑ 6.4%</span></td></tr>
+          <tr><td>W10</td><td>₹4,12,500</td><td>143</td><td><span style="color:var(--g)">↑ 8.0%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="footer">Built by <strong style="color:var(--tx2)">Chintan D S</strong> &nbsp;·&nbsp; E-Commerce Sales Analysis &nbsp;·&nbsp; SQL · Python · Power BI</div>
+
+<script>
+const modalData = {
+  revenue: {
+    title: "💰 Total Revenue Breakdown", value: "₹12.4M", color: "#3b82f6", sub: "FY 2024 — All Regions",
+    rows: [["Electronics","₹4.8M","38.7%"],["Apparel","₹2.9M","23.4%"],["Home & Kitchen","₹1.9M","15.3%"],["Sports","₹1.4M","11.3%"],["Beauty","₹0.8M","6.5%"],["Grocery","₹0.4M","3.2%"]],
+    section: "Monthly Highlights",
+    bars: [["Q1 (Jan–Mar)","₹2.8M",38],["Q2 (Apr–Jun)","₹3.1M",42],["Q3 (Jul–Sep)","₹3.3M",45],["Q4 (Oct–Dec)","₹3.2M",43]]
+  },
+  profit: {
+    title: "📈 Total Profit Breakdown", value: "₹4.7M", color: "#10b981", sub: "Gross Profit after COGS",
+    rows: [["Electronics","₹2.03M","43.3%"],["Apparel","₹1.02M","21.7%"],["Sports","₹0.53M","11.3%"],["Home & Kitchen","₹0.59M","12.6%"],["Beauty","₹0.23M","4.9%"],["Grocery","₹0.07M","1.5%"]],
+    section: "Quarterly Profit",
+    bars: [["Q1","₹0.9M",38],["Q2","₹1.1M",47],["Q3","₹1.3M",55],["Q4","₹1.4M",59]]
+  },
+  margin: {
+    title: "📊 Profit Margin Breakdown", value: "37.9%", color: "#f59e0b", sub: "Overall blended margin",
+    rows: [["Electronics","42.3%","Highest"],["Sports","38.1%","Above avg"],["Apparel","35.2%","Above avg"],["Home & Kitchen","31.0%","Average"],["Beauty","28.4%","Below avg"],["Grocery","18.5%","Lowest"]],
+    section: "Margin Trend (Quarterly)",
+    bars: [["Q1","35.2%",70],["Q2","36.8%",74],["Q3","38.4%",77],["Q4","41.1%",82]]
+  },
+  orders: {
+    title: "📦 Total Orders Breakdown", value: "4,283", color: "#8b5cf6", sub: "All order statuses included",
+    rows: [["Delivered","3,649","85.2%"],["Returned","360","8.4%"],["Cancelled","274","6.4%"],["Pending","—","—"]],
+    section: "Orders by Payment Method",
+    bars: [["UPI","1,799 orders",42],["Card","1,499 orders",35],["Cash on Delivery","642 orders",15],["EMI","343 orders",8]]
+  },
+  aov: {
+    title: "🛒 Avg Order Value Breakdown", value: "₹2,895", color: "#06b6d4", sub: "Average across all orders",
+    rows: [["Electronics","₹8,240","Highest AOV"],["Sports","₹3,120","Above avg"],["Home & Kitchen","₹2,890","On avg"],["Apparel","₹1,650","Below avg"],["Beauty","₹980","Low"],["Grocery","₹420","Lowest"]],
+    section: "AOV by Customer Tier",
+    bars: [["Platinum","₹15,500",100],["Gold","₹9,800",63],["Silver","₹4,200",27],["Bronze","₹1,900",12]]
+  },
+  returns: {
+    title: "🔄 Return Rate Breakdown", value: "8.4%", color: "#ef4444", sub: "360 out of 4,283 orders returned",
+    rows: [["Electronics","12.1%","Highest"],["Apparel","9.8%","High"],["Beauty","7.2%","Average"],["Sports","5.4%","Low"],["Home & Kitchen","4.1%","Low"],["Grocery","1.2%","Lowest"]],
+    section: "Returns by Quarter",
+    bars: [["Q1","10.2%",82],["Q2","9.1%",73],["Q3","8.0%",64],["Q4","7.4%",59]]
+  },
+  delivery: {
+    title: "🚚 Delivery Rate Breakdown", value: "85.2%", color: "#10b981", sub: "3,649 orders successfully delivered",
+    rows: [["On Time","72.4%","3,101 orders"],["Late","12.8%","548 orders"],["Returned","8.4%","360 orders"],["Cancelled","6.4%","274 orders"]],
+    section: "Delivery by Region",
+    bars: [["Maharashtra","88%",88],["Karnataka","86%",86],["Delhi","84%",84],["Tamil Nadu","83%",83]]
+  },
+  cancel: {
+    title: "❌ Cancellation Rate Breakdown", value: "6.4%", color: "#f59e0b", sub: "274 orders cancelled",
+    rows: [["Before Dispatch","68%","186 orders"],["After Dispatch","32%","88 orders"],["Top Reason","Out of Stock","—"],["2nd Reason","Changed Mind","—"]],
+    section: "Cancellations by Category",
+    bars: [["Grocery","11.2%",89],["Apparel","8.4%",67],["Beauty","6.1%",49],["Electronics","4.2%",34]]
+  },
+  delivery_days: {
+    title: "📅 Avg Delivery Days Breakdown", value: "3.2 days", color: "#06b6d4", sub: "Improved from 3.6 days last year",
+    rows: [["Metro Cities","1.8 days","Fastest"],["Tier 2 Cities","3.1 days","Average"],["Tier 3 Cities","5.2 days","Slowest"],["Express Delivery","1.0 days","Premium"]],
+    section: "Delivery Speed by Region",
+    bars: [["Maharashtra","1.9 days",90],["Karnataka","2.4 days",75],["Delhi","2.1 days",85],["Tamil Nadu","3.8 days",50]]
+  },
+  total_customers: {
+    title: "👥 Total Customers Breakdown", value: "1,248", color: "#3b82f6", sub: "Active customers FY 2024",
+    rows: [["New Customers","396","31.6%"],["Repeat Customers","852","68.4%"],["Platinum Tier","175","14%"],["Gold Tier","524","42%"]],
+    section: "New vs Repeat by Quarter",
+    bars: [["Q1","248 customers",50],["Q2","298 customers",60],["Q3","352 customers",71],["Q4","350 customers",70]]
+  },
+  repeat: {
+    title: "🔁 Repeat Customer Breakdown", value: "68.4%", color: "#10b981", sub: "852 out of 1,248 customers",
+    rows: [["2 orders","38%","474 customers"],["3–5 orders","22%","274 customers"],["6+ orders","8%","100 customers"],["New only","32%","400 customers"]],
+    section: "Retention by Tier",
+    bars: [["Platinum","94%",94],["Gold","82%",82],["Silver","61%",61],["Bronze","38%",38]]
+  },
+  ltv: {
+    title: "💎 Avg LTV Breakdown", value: "₹9,932", color: "#f59e0b", sub: "Lifetime value per customer",
+    rows: [["Platinum","₹1,10,000","Top 14%"],["Gold","₹68,000","42%"],["Silver","₹24,000","28%"],["Bronze","₹8,500","16%"]],
+    section: "LTV by Age Group",
+    bars: [["26–35","₹12,400",100],["36–45","₹10,200",82],["45+","₹8,800",71],["18–25","₹5,600",45]]
+  },
+  segment: {
+    title: "🏆 Customer Segment Breakdown", value: "Gold Tier", color: "#8b5cf6", sub: "42% of total revenue from Gold",
+    rows: [["Gold","42% revenue","524 customers"],["Silver","28% revenue","350 customers"],["Bronze","16% revenue","200 customers"],["Platinum","14% revenue","174 customers"]],
+    section: "Revenue Share by Tier",
+    bars: [["Gold","₹5.2M",100],["Silver","₹3.5M",67],["Bronze","₹2.0M",38],["Platinum","₹1.7M",33]]
+  },
+  total_products: {
+    title: "📦 Product Catalog Breakdown", value: "23 Products", color: "#3b82f6", sub: "Across 7 categories",
+    rows: [["Electronics","5 products","Highest revenue"],["Apparel","4 products","Most units"],["Sports","3 products","High margin"],["Home & Kitchen","4 products","Growing"],["Beauty","3 products","Low margin"],["Grocery","4 products","High volume"]],
+    section: "Stock Status",
+    bars: [["In Stock","21 products",91],["Low Stock","2 products",9],["Out of Stock","2 products",9]]
+  },
+  best_seller: {
+    title: "🏅 Best Seller Details", value: "Laptop 15\"", color: "#10b981", sub: "Top product by revenue",
+    rows: [["Units Sold","312","#1 overall"],["Revenue","₹17.1M","38% of Electronics"],["Avg Rating","4.7 ⭐","Highest rated"],["Return Rate","3.2%","Very low"]],
+    section: "Sales Trend",
+    bars: [["Q1","68 units",44],["Q2","74 units",47],["Q3","82 units",53],["Q4","88 units",57]]
+  },
+  avg_rating: {
+    title: "⭐ Rating Breakdown", value: "4.4 avg", color: "#f59e0b", sub: "Across all 23 products",
+    rows: [["5 Stars","38%","Excellent"],["4 Stars","42%","Good"],["3 Stars","14%","Average"],["Below 3","6%","Poor"]],
+    section: "Rating by Category",
+    bars: [["Electronics","4.7",94],["Apparel","4.5",90],["Sports","4.4",88],["Home & Kitchen","4.2",84]]
+  },
+  out_of_stock: {
+    title: "⚠️ Out of Stock Details", value: "2 Products", color: "#8b5cf6", sub: "Need immediate restocking",
+    rows: [["Wireless Earbuds","Electronics","High demand"],["Yoga Mat","Sports","Medium demand"]],
+    section: "Stock Risk by Category",
+    bars: [["Electronics","12% risk",48],["Sports","8% risk",32],["Apparel","5% risk",20],["Grocery","3% risk",12]]
+  }
+};
+
+function openModal(key) {
+  const d = modalData[key];
+  if (!d) return;
+  document.getElementById('modal-title').textContent = d.title;
+  let html = `<div class="modal-kpi" style="color:${d.color}">${d.value}</div>`;
+  html += `<div class="modal-sub">${d.sub}</div>`;
+  d.rows.forEach(r => {
+    html += `<div class="modal-row"><span class="modal-row-label">${r[0]}</span><span class="modal-row-val">${r[1]}</span><span style="font-size:11px;color:var(--tx3)">${r[2]||''}</span></div>`;
+  });
+  if (d.section && d.bars) {
+    html += `<div class="modal-section">${d.section}</div>`;
+    d.bars.forEach(b => {
+      html += `<div class="modal-bar-row"><div class="modal-bar-label">${b[0]}</div><div class="modal-bar-track"><div class="modal-bar-fill" style="background:${d.color};width:0" data-w="${b[2]}%">${b[1]}</div></div></div>`;
+    });
+  }
+  document.getElementById('modal-body').innerHTML = html;
+  document.getElementById('modal-overlay').classList.add('open');
+  setTimeout(() => {
+    document.querySelectorAll('.modal-bar-fill').forEach(el => { el.style.width = el.dataset.w; });
+  }, 100);
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+
+function animateBars(pg) {
+  setTimeout(() => {
+    pg.querySelectorAll('[data-w]').forEach(el => { el.style.width = '0'; setTimeout(() => { el.style.width = el.dataset.w; }, 80); });
+  }, 100);
+}
+function show(name, btn) {
+  document.querySelectorAll('.pg').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  const pg = document.getElementById('pg-' + name);
+  pg.classList.add('on'); btn.classList.add('active');
+  animateBars(pg);
+}
+window.addEventListener('load', () => { animateBars(document.getElementById('pg-overview')); });
+</script>
+</body>
+</html>
